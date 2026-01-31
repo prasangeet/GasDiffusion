@@ -1,0 +1,87 @@
+\documentclass[12pt]{article}
+\usepackage{amsmath}
+\usepackage{graphicx}
+\usepackage{geometry}
+\usepackage{setspace}
+\usepackage{hyperref}
+\usepackage{tikz}
+\geometry{margin=1in}
+\setstretch{1.25}
+
+\title{Numerical Simulation Framework for Gas--Liquid Mass Transfer with Application to Ammonia Diffusion}
+\author{Prasangeet Dongre}
+\date{\today}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+This study presents a generalized numerical framework for modeling gas--liquid mass transfer processes with ammonia diffusion used as a representative case study. The objective is to develop a transient mathematical model capable of simulating species transport across a gas--liquid interface under diffusion-dominated and convection-influenced conditions. The system is modeled as a one-dimensional vertical domain under isothermal conditions. A finite difference method is used to discretize the governing equations and obtain numerical solutions. The results provide insight into concentration gradients, diffusion layer growth, interfacial flux, and parameter sensitivity, which are relevant to industrial mass transfer operations and environmental systems.
+\end{abstract}
+
+\section{Introduction}
+Gas--liquid mass transfer plays a crucial role in many engineering applications, including chemical reactors, environmental modeling, absorption systems, and refrigeration technologies. Ammonia is widely used in industrial systems, and understanding its transport behavior across phase boundaries is essential for safety and process optimization. This study develops a generalized simulation framework that can model mass transfer of various gaseous species, with ammonia serving as a case example.
+
+\section{Problem Statement}
+The objective of this work is to develop a numerical framework capable of simulating transient gas--liquid mass transfer phenomena. The model aims to predict species concentration profiles as a function of height and time, evaluate interfacial mass flux, and analyze parameter sensitivity. The study focuses on one-dimensional transport under isothermal conditions, with optional inclusion of convective effects.
+
+\section{Physical Model Description}
+The physical system considered consists of a flat liquid surface containing dissolved species and a stationary or moving gas column above it. Species evaporate from the liquid surface into the gas phase due to concentration gradients and diffuse vertically upward. The system is modeled as one-dimensional, assuming uniform properties and no chemical reactions.
+
+\begin{figure}[h!]
+\centering
+\begin{tikzpicture}[scale=1]
+\draw[thick] (0,0) rectangle (8,6);
+\fill[blue!20] (0,0) rectangle (8,2);
+\node at (6.8,1) {Liquid Phase};
+\fill[gray!10] (0,2) rectangle (8,6);
+\node at (6.5,4.8) {Gas Phase};
+\draw[thick,dashed] (0,2) -- (8,2);
+\node[left] at (0,2) {Interface};
+\draw[->, thick] (4,2.2) -- (4,4);
+\node at (5.6,3.5) {Species Diffusion};
+\node[left] at (0,2) {$C = C_{sat}$};
+\node[left] at (0,6) {$C \approx 0$};
+\draw[<->] (8.5,2) -- (8.5,6);
+\node[right] at (8.5,4) {$y$};
+\end{tikzpicture}
+\caption{Schematic representation of gas--liquid mass transfer and diffusion.}
+\label{fig:physical_model}
+\end{figure}
+
+\section{Assumptions}
+The following assumptions are made:
+\begin{itemize}
+\item One-dimensional vertical transport.
+\item Constant temperature.
+\item Constant diffusion coefficient.
+\item No chemical reactions in the gas phase.
+\item Initially clean gas phase.
+\item Constant interfacial concentration.
+\end{itemize}
+
+\section{Governing Equation}
+The generalized transport equation is written as:
+\begin{equation}
+\frac{\partial C}{\partial t} = D \frac{\partial^2 C}{\partial y^2} - v \frac{\partial C}{\partial y}
+\end{equation}
+where $v$ is the bulk gas velocity. When $v = 0$, the model reduces to pure diffusion.
+
+\section{Boundary and Initial Conditions}
+\begin{align}
+C(0,t) &= C_{sat} \
+C(L,t) &= 0 \
+C(y,0) &= 0
+\end{align}
+
+\section{Numerical Method}
+An explicit finite difference method is used for spatial and temporal discretization. Stability criteria are enforced to ensure numerical accuracy.
+
+\section{Results and Discussion Framework}
+Simulation results will be analyzed in terms of concentration profiles, diffusion layer growth, interfacial flux, and parameter sensitivity. Both diffusion-dominated and convection-influenced scenarios will be examined.
+
+\section{Conclusion}
+This study proposes a generalized numerical framework for modeling gas--liquid mass transfer processes. The model can be extended to multiple species, variable temperature systems, and higher-dimensional simulations.
+
+\end{document}
